@@ -32,7 +32,7 @@ function add(who, html) {
   d.className = 'm ' + who;
   d.innerHTML = html;
   log.appendChild(d);
-  if (window.gsap) gsap.from(d, { y: 14, opacity: 0, duration: .4, ease: 'power2.out' });
+  if (window.gsap) { d.style.animation = 'none'; gsap.fromTo(d, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: 'power2.out', clearProps: 'transform' }); }
   log.scrollTop = log.scrollHeight;
   const all = log.querySelectorAll('.m');
   if (all.length > 80) all[0].remove();
